@@ -16,7 +16,29 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 ```
 
-Then use the official constraints-based installation command for Airflow 2.10.5 and Python 3.11. Record the exact constraints URL/content hash and resolved package versions. The Python version inside any referenced Airflow container must be independently checked.
+Install the exact Airflow 2.10.5 release with the matching official Python 3.11 constraints file:
+
+```bash
+AIRFLOW_VERSION=2.10.5
+PYTHON_VERSION=3.11
+CONSTRAINT_URL="https://raw.githubusercontent.com/apache/airflow/constraints-${AIRFLOW_VERSION}/constraints-${PYTHON_VERSION}.txt"
+python -m pip install "apache-airflow==${AIRFLOW_VERSION}" --constraint "${CONSTRAINT_URL}"
+python -m pip check
+airflow version
+```
+
+Windows PowerShell:
+
+```powershell
+$AirflowVersion = "2.10.5"
+$PythonVersion = "3.11"
+$ConstraintUrl = "https://raw.githubusercontent.com/apache/airflow/constraints-$AirflowVersion/constraints-$PythonVersion.txt"
+python -m pip install "apache-airflow==$AirflowVersion" --constraint $ConstraintUrl
+python -m pip check
+airflow version
+```
+
+Record the constraints URL/content hash and resolved package versions with the test result. Do not use an unconstrained install or reuse a constraints file for another Python/Airflow version. The Python version inside any referenced Airflow container must be independently checked.
 
 ## Optional container deployment
 
