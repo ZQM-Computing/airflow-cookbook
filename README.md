@@ -25,6 +25,10 @@ Automated checks only cover the paths and environments configured in this reposi
 
 Data engineers who schedule geospatial pipelines as Airflow DAGs, especially readers who need examples of task dependencies, retries, schedules, backfills, and safe synthetic-data workflows.
 
+## Installation
+
+See [docs/installation.md](docs/installation.md) for software setup, platform prerequisites, and verification boundaries.
+
 ## Prerequisites
 
 - Apache Airflow **2.10.5** is the documented reference version for the fleet examples (as of Oct 2026; verify the current version before use); validate compatibility before using a different version.
